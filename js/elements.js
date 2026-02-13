@@ -19,6 +19,7 @@ export const Type = Object.freeze({
   GUNPOWDER: 11,
   SMOKE:     12,
   EMBER:     13,
+  SPAWNER:   14,
 });
 
 // Behavior categories
@@ -143,6 +144,14 @@ export const Elements = [
     flammable: false, dissolvable: false,
     baseColor: [200, 80, 10], colorVar: 20,
     maxLife: 60, spread: 0,
+  },
+  /* 14: SPAWNER */ {
+    name: 'Source', icon: '⊕', key: null,
+    behavior: Behavior.STATIC, density: 99,
+    flammable: false, dissolvable: false,
+    baseColor: [255, 255, 255], colorVar: 0,
+    maxLife: 0, spread: 0,
+    isSpawner: true,
   },
 ];
 

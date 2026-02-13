@@ -38,10 +38,16 @@ function waterfall(sim) {
     sim.set(x, ledgeY + 1, Type.STONE);
   }
 
-  // Water source at top-left
+  // Water spawners at top-left edge
+  const spawnY = Math.floor(h * 0.3) + 2;
+  for (let dy = 0; dy < 3; dy++) {
+    sim.setSpawner(Math.floor(w * 0.15), spawnY + dy, Type.WATER);
+  }
+
+  // Initial water
   const waterTop = Math.floor(h * 0.3) + 1;
-  for (let y = waterTop; y < waterTop + 12; y++) {
-    for (let x = Math.floor(w * 0.15); x < Math.floor(w * 0.15) + 6; x++) {
+  for (let y = waterTop; y < waterTop + 8; y++) {
+    for (let x = Math.floor(w * 0.15) + 1; x < Math.floor(w * 0.15) + 5; x++) {
       sim.set(x, y, Type.WATER);
     }
   }
@@ -80,9 +86,14 @@ function volcano(sim) {
     }
   }
 
-  // Lava in the crater
-  for (let y = peakY; y < peakY + 8; y++) {
-    for (let dx = -3; dx <= 3; dx++) {
+  // Lava spawners in the crater
+  for (let dx = -1; dx <= 1; dx++) {
+    sim.setSpawner(cx + dx, peakY + 2, Type.LAVA);
+  }
+
+  // Initial lava in the crater
+  for (let y = peakY; y < peakY + 5; y++) {
+    for (let dx = -2; dx <= 2; dx++) {
       const x = cx + dx;
       if (x >= 0 && x < w) {
         sim.set(x, y, Type.LAVA);

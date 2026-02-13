@@ -19,6 +19,7 @@ export class Simulation {
     this.colors   = new Uint32Array(this.size);  // packed RGBA color
     this.updated  = new Uint8Array(this.size);   // processed-this-frame flag
     this.life     = new Uint16Array(this.size);   // lifetime counter
+    this.spawnerPayload = new Uint8Array(this.size); // what spawners emit
 
     // Frame counter for alternating scan direction
     this.frame = 0;
@@ -82,6 +83,23 @@ export class Simulation {
     this.colors.fill(BG_COLOR);
     this.life.fill(0);
     this.updated.fill(0);
+    this.spawnerPayload.fill(0);
+  }
+
+  /** Place a spawner that emits the given element type */
+  setSpawner(x, y, payloadType) {
+    if (!this.inBounds(x, y)) return;
+    const i = this.idx(x, y);
+    this.types[i] = Type.SPAWNER;
+    // Color: white ring with payload color
+    const [r, g, b] = Elements[payloadType].baseColor;
+    this.colors[i] = packColor(
+      Math.min(255, r + 80),
+      Math.min(255, g + 80),
+      Math.min(255, b + 80),
+    );
+    this.spawnerPayload[i] = payloadType;
+    this.life[i] = 0;
   }
 
   /** Place a circle of elements */
@@ -305,6 +323,29 @@ export class Simulation {
     // Plant grows when touching water
     if (type === Type.PLANT) {
       this.checkPlantGrowth(x, y, i);
+    }
+
+    // Spawner emits its payload element
+    if (type === Type.SPAWNER && this.frame % 3 === 0) {
+      this.updateSpawner(x, y, i);
+    }
+  }
+
+  updateSpawner(x, y, i) {
+    const payload = this.spawnerPayload[i];
+    if (payload === Type.EMPTY) return;
+
+    // Try to emit below, then sides, then above
+    const dirs = [[0, 1], [-1, 0], [1, 0], [0, -1]];
+    for (const [dx, dy] of dirs) {
+      const nx = x + dx;
+      const ny = y + dy;
+      if (!this.inBounds(nx, ny)) continue;
+      const ni = this.idx(nx, ny);
+      if (this.types[ni] === Type.EMPTY) {
+        this.set(nx, ny, payload);
+        return;
+      }
     }
   }
 

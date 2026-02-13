@@ -14,6 +14,7 @@ class App {
     this.cellSize = 3;
     this.brushRadius = 3;
     this.selectedElement = Type.SAND;
+    this.sourceMode = false; // When true, places spawners instead
     this.paused = false;
     this.simSpeed = 1;
 
@@ -37,7 +38,20 @@ class App {
     this.sim = new Simulation(gridW, gridH);
     this.renderer = new Renderer(canvas, container, this.sim, this.cellSize);
     this.input = new InputHandler(canvas, this.renderer, (x, y) => {
-      this.sim.paint(x, y, this.brushRadius, this.selectedElement);
+      if (this.sourceMode && this.selectedElement !== Type.EMPTY) {
+        // Place spawners in source mode
+        const r = this.brushRadius;
+        const r2 = r * r;
+        for (let dy = -r; dy <= r; dy++) {
+          for (let dx = -r; dx <= r; dx++) {
+            if (dx * dx + dy * dy <= r2) {
+              this.sim.setSpawner(x + dx, y + dy, this.selectedElement);
+            }
+          }
+        }
+      } else {
+        this.sim.paint(x, y, this.brushRadius, this.selectedElement);
+      }
     });
 
     this._setupUI();
@@ -73,6 +87,12 @@ class App {
     brushSlider.addEventListener('input', (e) => {
       this.brushRadius = parseInt(e.target.value);
       brushLabel.textContent = this.brushRadius;
+    });
+
+    // Source mode toggle
+    document.getElementById('btn-source').addEventListener('click', () => {
+      this.sourceMode = !this.sourceMode;
+      document.getElementById('btn-source').classList.toggle('active', this.sourceMode);
     });
 
     // Pause / Step / Clear
@@ -175,6 +195,10 @@ class App {
           break;
         case 'c':
           this.sim.clear();
+          break;
+        case 'f':
+          this.sourceMode = !this.sourceMode;
+          document.getElementById('btn-source').classList.toggle('active', this.sourceMode);
           break;
         case '[':
           this.brushRadius = Math.max(1, this.brushRadius - 1);
