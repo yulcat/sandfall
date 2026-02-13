@@ -7,6 +7,7 @@ import { Type, Elements, PALETTE } from './elements.js';
 import { Simulation } from './simulation.js';
 import { Renderer } from './renderer.js';
 import { InputHandler } from './input.js';
+import { SCENES } from './scenes.js';
 
 class App {
   constructor() {
@@ -90,6 +91,25 @@ class App {
       this.simSpeed = parseInt(e.target.value);
       speedLabel.textContent = `${this.simSpeed}x`;
     });
+
+    // Scenes dropdown
+    const sceneSelect = document.getElementById('scene-select');
+    if (sceneSelect) {
+      SCENES.forEach((scene, i) => {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = scene.name;
+        sceneSelect.appendChild(opt);
+      });
+      sceneSelect.addEventListener('change', (e) => {
+        const idx = parseInt(e.target.value);
+        this.sim.clear();
+        if (SCENES[idx].fn) {
+          SCENES[idx].fn(this.sim);
+        }
+        sceneSelect.value = idx;
+      });
+    }
   }
 
   _createPaletteButton(container, type) {

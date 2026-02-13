@@ -8,6 +8,7 @@ const ASSETS = [
   '/js/simulation.js',
   '/js/renderer.js',
   '/js/input.js',
+  '/js/scenes.js',
   '/manifest.json',
 ];
 
