@@ -55,7 +55,10 @@ html, body {
 }
 
 .header h1 span {
-  color: var(--accent);
+  background: linear-gradient(135deg, #c2b280, #e8d9a0, #c2b280);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .stats {

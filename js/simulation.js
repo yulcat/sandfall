@@ -382,7 +382,8 @@ export class Simulation {
       return true;
     }
 
-    // Gas can swap with heavier things (liquids, powders)
+    // Gas can swap with heavier things (liquids, powders) but not spawners
+    if (targetType === Type.SPAWNER) return false;
     const targetBehavior = Elements[targetType]?.behavior;
     if (targetBehavior === Behavior.LIQUID || targetBehavior === Behavior.POWDER) {
       this.swap(fromIdx, toIdx);

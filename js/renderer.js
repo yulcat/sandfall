@@ -59,8 +59,8 @@ export class Renderer {
   }
 
   /** Draw brush preview circle (in grid coords — pixelated is fine) */
-  drawBrushPreview(gridX, gridY, radius) {
-    this.ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+  drawBrushPreview(gridX, gridY, radius, color = 'rgba(255,255,255,0.4)') {
+    this.ctx.strokeStyle = color;
     this.ctx.lineWidth = 0.5;
     this.ctx.beginPath();
     this.ctx.arc(gridX + 0.5, gridY + 0.5, radius + 0.5, 0, Math.PI * 2);

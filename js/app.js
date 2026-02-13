@@ -97,7 +97,11 @@ class App {
 
     // Pause / Step / Clear
     document.getElementById('btn-pause').addEventListener('click', () => this._togglePause());
-    document.getElementById('btn-clear').addEventListener('click', () => this.sim.clear());
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      this.sim.clear();
+      const sel = document.getElementById('scene-select');
+      if (sel) sel.value = 0;
+    });
     document.getElementById('btn-step').addEventListener('click', () => {
       if (this.paused) this.sim.step();
     });
@@ -248,10 +252,14 @@ class App {
 
     // Brush preview
     if (this.input.isOverCanvas) {
+      const color = this.sourceMode
+        ? 'rgba(255,200,50,0.5)'
+        : 'rgba(255,255,255,0.4)';
       this.renderer.drawBrushPreview(
         this.input.mouseGridX,
         this.input.mouseGridY,
-        this.brushRadius
+        this.brushRadius,
+        color
       );
     }
 
